@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Data/MiniECommerce.Data.csproj" />
+  <Project Path="MiniECommerce/MiniECommerce.csproj" />
+  <Project Path="Models/MiniECommerce.Models.csproj" />
+</Solution>
