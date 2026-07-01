@@ -1,0 +1,35 @@
+@model MiniECommerce.Models.Category
+@{
+    ViewData["Title"] = "Create Category";
+}
+
+<div class="d-flex justify-content-center">
+    <div class="card border-0 shadow-sm rounded-4 p-4 w-100" style="max-width: 600px; background: #fff;">
+        <h5 class="fw-bold mb-4"><i class="bi bi-tag text-primary me-2"></i>Create New Category</h5>
+
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="All" class="validation-summary-errors"></div>
+
+            <div class="custom-form-group">
+                <label asp-for="Name" class="custom-form-label">Category Name</label>
+                <input asp-for="Name" class="custom-form-control" placeholder="Electronics, Clothing, etc." />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="custom-form-group">
+                <label asp-for="Description" class="custom-form-label">Description (Optional)</label>
+                <textarea asp-for="Description" class="custom-form-control" rows="4" placeholder="Describe the type of products in this category..."></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex gap-2 justify-content-end mt-4">
+                <a asp-action="Index" class="btn btn-outline-secondary px-4 py-2 rounded-3 text-decoration-none">Cancel</a>
+                <button type="submit" class="btn btn-premium px-4 py-2 rounded-3">Save Category</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,59 @@
+@model MiniECommerce.ViewModels.ProfileEditViewModel
+@{
+    ViewData["Title"] = "Edit Profile";
+}
+
+<div class="d-flex justify-content-center">
+    <div class="card border-0 shadow-sm rounded-4 p-4 w-100" style="max-width: 600px; background: #fff;">
+        <h5 class="fw-bold mb-4"><i class="bi bi-pencil-square text-primary me-2"></i>Edit Profile Details</h5>
+
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+            <div class="custom-form-group">
+                <label asp-for="FullName" class="custom-form-label"></label>
+                <input asp-for="FullName" class="custom-form-control" />
+                <span asp-validation-for="FullName" class="text-danger"></span>
+            </div>
+
+            <div class="custom-form-group">
+                <label asp-for="PhoneNumber" class="custom-form-label"></label>
+                <input asp-for="PhoneNumber" class="custom-form-control" placeholder="5555555555" />
+                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+            </div>
+
+            <div class="custom-form-group">
+                <label asp-for="Address" class="custom-form-label"></label>
+                <textarea asp-for="Address" class="custom-form-control" rows="3" placeholder="Office Address Details"></textarea>
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
+
+            <!-- Avatar Preview -->
+            @if (Model.ImageUrl != null)
+            {
+                <div class="mb-4">
+                    <label class="custom-form-label">Current Avatar</label>
+                    <div class="d-flex align-items-center gap-3">
+                        <img src="@Model.ImageUrl" alt="@Model.FullName" class="rounded-circle shadow-sm" style="width: 70px; height: 70px; object-fit: cover;" />
+                        <span class="text-muted small">Select a new image below to change your avatar.</span>
+                    </div>
+                </div>
+            }
+
+            <div class="custom-form-group">
+                <label asp-for="ImageFile" class="custom-form-label">Upload New Profile Picture (Optional)</label>
+                <input asp-for="ImageFile" class="custom-form-control" type="file" accept="image/*" />
+                <span asp-validation-for="ImageFile" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex gap-2 justify-content-end mt-4">
+                <a asp-action="Index" class="btn btn-outline-secondary px-4 py-2 rounded-3 text-decoration-none">Cancel</a>
+                <button type="submit" class="btn btn-premium px-4 py-2 rounded-3">Update Details</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

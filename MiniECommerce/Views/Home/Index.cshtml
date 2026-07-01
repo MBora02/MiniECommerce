@@ -1,8 +1,32 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Welcome to MiniECommerce";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="glass-container" style="min-height: calc(100vh - 60px); background: radial-gradient(circle at 10% 20%, rgba(216, 241, 230, 0.3) 0.1%, rgba(233, 226, 226, 0.2) 90.1%);">
+    <div class="glass-card text-center" style="max-width: 600px; padding: 4rem;">
+        <div class="brand-font fs-1 mb-3" style="font-weight: 800; background: linear-gradient(135deg, var(--primary), #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            <i class="bi bi-bag-heart-fill"></i> MiniECommerce
+        </div>
+        
+        <h2 class="fw-bold text-dark mb-3">Modern Storefront Platform</h2>
+        
+        <p class="text-muted mb-5 leading-relaxed">
+            Welcome to MiniECommerce, your curated online shopping catalog. Explore detailed categories, select premium products, manage your personal list of favorites, and place mock orders in a beautifully secure sandbox environment.
+        </p>
+        
+        <div class="d-flex flex-column gap-3 mb-4">
+            <a asp-controller="Account" asp-action="Login" class="btn btn-premium py-3 fs-5">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Sign In to Shop
+            </a>
+            <a asp-controller="Account" asp-action="Register" class="btn btn-outline-primary border-2 py-3 fs-5 fw-bold">
+                <i class="bi bi-person-plus-fill me-2"></i>Create New Account
+            </a>
+        </div>
+        
+        <div class="pt-4 border-top border-light">
+            <p class="small text-muted mb-0">
+                Are you an administrator? Sign in to access stats, products, and order reports.
+            </p>
+        </div>
+    </div>
 </div>

@@ -1,0 +1,54 @@
+@model MiniECommerce.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Sign In";
+}
+
+<div class="glass-container">
+    <div class="glass-card">
+        <div class="text-center mb-4">
+            <div class="brand-font fs-2 mb-2" style="font-weight: 800; background: linear-gradient(135deg, var(--primary), #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                <i class="bi bi-bag-heart-fill"></i> MiniECommerce
+            </div>
+            <h5 class="text-dark">Welcome Back</h5>
+            <p class="text-muted small">Please sign in to continue shopping</p>
+        </div>
+
+        <form asp-action="Login" asp-route-returnUrl="@ViewBag.ReturnUrl" method="post">
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+            }
+
+            <div class="custom-form-group">
+                <label asp-for="Email" class="custom-form-label"></label>
+                <input asp-for="Email" class="custom-form-control" placeholder="name@example.com" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="custom-form-group">
+                <label asp-for="Password" class="custom-form-label"></label>
+                <input asp-for="Password" class="custom-form-control" placeholder="••••••••" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-between mb-4">
+                <div class="form-check">
+                    <input asp-for="RememberMe" class="form-check-input" />
+                    <label asp-for="RememberMe" class="form-check-label small text-muted"></label>
+                </div>
+                <a href="#" class="small text-decoration-none text-primary fw-medium">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-premium w-100 py-3 mb-3">Sign In</button>
+
+            <div class="text-center">
+                <span class="small text-muted">Don't have an account?</span>
+                <a asp-action="Register" class="small text-decoration-none text-primary fw-semibold ms-1">Create an account</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

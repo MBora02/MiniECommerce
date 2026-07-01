@@ -1,0 +1,76 @@
+@model MiniECommerce.Models.Order
+@{
+    ViewData["Title"] = "Order Details";
+    var totalPrice = (Model.Product?.Price ?? 0) * Model.Quantity;
+}
+
+<div class="d-flex justify-content-center">
+    <div class="card border-0 shadow-sm rounded-4 p-4 w-100" style="max-width: 700px; background: #fff;">
+        <div class="d-flex align-items-center justify-content-between mb-4 pb-3 border-bottom">
+            <h5 class="fw-bold m-0"><i class="bi bi-receipt text-primary me-2"></i>Order Invoice #@Model.Id</h5>
+            <span class="badge bg-success-subtle text-success px-3 py-2 rounded-pill">Completed</span>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <!-- Customer info -->
+            <div class="col-md-6">
+                <h6 class="text-muted small fw-bold uppercase">Customer Profile</h6>
+                <div class="fw-bold text-dark fs-5">@Model.Profile?.FullName</div>
+                <div class="text-muted small mt-1">
+                    <i class="bi bi-telephone me-1"></i> @(Model.Profile?.PhoneNumber ?? "No phone number")
+                </div>
+                <div class="text-muted small mt-1">
+                    <i class="bi bi-geo-alt me-1"></i> @(Model.Profile?.Address ?? "No shipping address")
+                </div>
+            </div>
+
+            <!-- Transaction info -->
+            <div class="col-md-6 text-md-end">
+                <h6 class="text-muted small fw-bold uppercase">Order Date</h6>
+                <div class="fw-medium text-dark">@Model.OrderDate.ToString("MMMM dd, yyyy")</div>
+                <div class="text-muted small">@Model.OrderDate.ToString("hh:mm tt")</div>
+            </div>
+        </div>
+
+        <!-- Product Table Summary -->
+        <div class="table-responsive mb-4">
+            <table class="table align-middle">
+                <thead>
+                    <tr class="text-muted small">
+                        <th>Product Details</th>
+                        <th class="text-center">Price</th>
+                        <th class="text-center">Quantity</th>
+                        <th class="text-end">Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="@(string.IsNullOrEmpty(Model.Product?.ImageUrl) ? "/images/default-product.png" : Model.Product.ImageUrl)" 
+                                     alt="@Model.Product?.Name" class="rounded-3 shadow-sm" style="width: 50px; height: 50px; object-fit: cover;" />
+                                <div>
+                                    <span class="fw-bold text-dark">@Model.Product?.Name</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="text-center fw-medium">@Model.Product?.Price.ToString("C")</td>
+                        <td class="text-center">@Model.Quantity</td>
+                        <td class="text-end fw-bold text-secondary">@totalPrice.ToString("C")</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center p-3 rounded-3 mb-4" style="background: var(--bg-light); border: 1px solid var(--border-light);">
+            <span class="fw-bold text-dark">Total Bill Amount</span>
+            <span class="fs-4 fw-extrabold text-primary" style="font-weight: 800;">@totalPrice.ToString("C")</span>
+        </div>
+
+        <div class="d-flex gap-2 justify-content-end">
+            <a asp-action="Index" class="btn btn-outline-secondary px-4 py-2 rounded-3 text-decoration-none">
+                <i class="bi bi-arrow-left"></i> Back to Orders List
+            </a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,37 @@
+@model MiniECommerce.Models.Announcement
+@{
+    ViewData["Title"] = "Edit Announcement";
+}
+
+<div class="d-flex justify-content-center">
+    <div class="card border-0 shadow-sm rounded-4 p-4 w-100" style="max-width: 600px; background: #fff;">
+        <h5 class="fw-bold mb-4"><i class="bi bi-pencil-square text-primary me-2"></i>Edit Announcement</h5>
+
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="PublishDate" />
+            <div asp-validation-summary="All" class="validation-summary-errors"></div>
+
+            <div class="custom-form-group">
+                <label asp-for="Title" class="custom-form-label">Announcement Title</label>
+                <input asp-for="Title" class="custom-form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="custom-form-group">
+                <label asp-for="Description" class="custom-form-label">Description / Body Content</label>
+                <textarea asp-for="Description" class="custom-form-control" rows="6"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex gap-2 justify-content-end mt-4">
+                <a asp-action="Index" class="btn btn-outline-secondary px-4 py-2 rounded-3 text-decoration-none">Cancel</a>
+                <button type="submit" class="btn btn-premium px-4 py-2 rounded-3">Update Announcement</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

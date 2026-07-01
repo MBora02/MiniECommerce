@@ -1,0 +1,75 @@
+@model MiniECommerce.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Sign Up";
+}
+
+<div class="glass-container">
+    <div class="glass-card my-4">
+        <div class="text-center mb-4">
+            <div class="brand-font fs-2 mb-2" style="font-weight: 800; background: linear-gradient(135deg, var(--primary), #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                <i class="bi bi-bag-heart-fill"></i> MiniECommerce
+            </div>
+            <h5 class="text-dark">Create Account</h5>
+            <p class="text-muted small">Join us to discover featured products and manage favorites</p>
+        </div>
+
+        <form asp-action="Register" method="post">
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+            }
+
+            <div class="custom-form-group">
+                <label asp-for="FullName" class="custom-form-label"></label>
+                <input asp-for="FullName" class="custom-form-control" placeholder="John Doe" />
+                <span asp-validation-for="FullName" class="text-danger"></span>
+            </div>
+
+            <div class="custom-form-group">
+                <label asp-for="Email" class="custom-form-label"></label>
+                <input asp-for="Email" class="custom-form-control" placeholder="john.doe@example.com" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="custom-form-group">
+                        <label asp-for="PhoneNumber" class="custom-form-label"></label>
+                        <input asp-for="PhoneNumber" class="custom-form-control" placeholder="5555555555" />
+                        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="custom-form-group">
+                        <label asp-for="Address" class="custom-form-label"></label>
+                        <input asp-for="Address" class="custom-form-control" placeholder="Address Details" />
+                        <span asp-validation-for="Address" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="custom-form-group">
+                <label asp-for="Password" class="custom-form-label"></label>
+                <input asp-for="Password" class="custom-form-control" placeholder="••••••••" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="custom-form-group">
+                <label asp-for="ConfirmPassword" class="custom-form-label"></label>
+                <input asp-for="ConfirmPassword" class="custom-form-control" placeholder="••••••••" />
+                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-premium w-100 py-3 mb-3 mt-2">Sign Up</button>
+
+            <div class="text-center">
+                <span class="small text-muted">Already have an account?</span>
+                <a asp-action="Login" class="small text-decoration-none text-primary fw-semibold ms-1">Sign In</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

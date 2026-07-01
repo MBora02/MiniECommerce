@@ -1,0 +1,143 @@
+@model MiniECommerce.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard Overview";
+}
+
+<!-- Statistics Cards -->
+<div class="row g-4 mb-5">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div>
+                <span class="text-muted small d-block">Total Products</span>
+                <h3 class="m-0 mt-1 fw-bold">@Model.TotalProducts</h3>
+            </div>
+            <div class="stat-icon primary">
+                <i class="bi bi-box-seam"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div>
+                <span class="text-muted small d-block">Categories</span>
+                <h3 class="m-0 mt-1 fw-bold">@Model.TotalCategories</h3>
+            </div>
+            <div class="stat-icon warning">
+                <i class="bi bi-tags"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div>
+                <span class="text-muted small d-block">Total Orders</span>
+                <h3 class="m-0 mt-1 fw-bold">@Model.TotalOrders</h3>
+            </div>
+            <div class="stat-icon success">
+                <i class="bi bi-cart-check"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div>
+                <span class="text-muted small d-block">Customer Messages</span>
+                <h3 class="m-0 mt-1 fw-bold">@Model.TotalContacts</h3>
+            </div>
+            <div class="stat-icon danger">
+                <i class="bi bi-envelope"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Latest Orders Table -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100" style="background: #fff;">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <h5 class="fw-bold m-0"><i class="bi bi-credit-card-2-front text-primary me-2"></i>Latest Orders</h5>
+                <a asp-controller="Order" asp-action="Index" class="btn btn-sm btn-outline-primary rounded-3 text-decoration-none">View All</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr class="text-muted small">
+                            <th>Customer</th>
+                            <th>Product</th>
+                            <th>Qty</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.LatestOrders.Any())
+                        {
+                            @foreach (var order in Model.LatestOrders)
+                            {
+                                <tr>
+                                    <td>
+                                        <span class="fw-medium text-dark">@order.Profile?.FullName</span>
+                                    </td>
+                                    <td class="text-muted small">@order.Product?.Name</td>
+                                    <td><span class="badge bg-secondary rounded-pill">@order.Quantity</span></td>
+                                    <td class="text-muted small">@order.OrderDate.ToString("yyyy-MM-dd")</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center py-4 text-muted small">No orders recorded yet.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Latest Contacts Table -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100" style="background: #fff;">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <h5 class="fw-bold m-0"><i class="bi bi-chat-text text-primary me-2"></i>Customer Contacts</h5>
+                <a asp-controller="Contact" asp-action="Index" class="btn btn-sm btn-outline-primary rounded-3 text-decoration-none">View Inbox</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr class="text-muted small">
+                            <th>Sender</th>
+                            <th>Subject</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.LatestContacts.Any())
+                        {
+                            @foreach (var contact in Model.LatestContacts)
+                            {
+                                <tr>
+                                    <td>
+                                        <span class="fw-medium text-dark">@contact.Profile?.FullName</span>
+                                    </td>
+                                    <td class="text-muted small text-truncate" style="max-width: 150px;">@contact.Subject</td>
+                                    <td class="text-muted small">@contact.SentDate.ToString("yyyy-MM-dd")</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="3" class="text-center py-4 text-muted small">No messages received.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

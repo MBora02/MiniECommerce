@@ -1,0 +1,112 @@
+@model MiniECommerce.Models.Product
+@{
+    ViewData["Title"] = Model.Name;
+    bool isFavorite = ViewBag.IsFavorite;
+}
+
+<div class="card border-0 shadow-sm rounded-4 p-4 p-md-5" style="background: #fff;">
+    <div class="row g-5">
+        <!-- Image Column -->
+        <div class="col-md-6">
+            <div class="rounded-4 overflow-hidden shadow-sm" style="border: 1px solid var(--border-light);">
+                <img src="@(string.IsNullOrEmpty(Model.ImageUrl) ? "/images/default-product.png" : Model.ImageUrl)" 
+                     alt="@Model.Name" class="w-100 h-100" style="object-fit: cover; max-height: 450px;" />
+            </div>
+        </div>
+
+        <!-- Details Column -->
+        <div class="col-md-6 d-flex flex-column justify-content-between">
+            <div>
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-1.5 rounded-pill">
+                        @Model.Category?.Name
+                    </span>
+                    
+                    <!-- Favorite Action Button -->
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        @if (isFavorite)
+                        {
+                            <form asp-controller="Favorite" asp-action="Remove" asp-route-productId="@Model.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-light text-danger shadow-sm rounded-circle d-flex align-items-center justify-content-center" style="width: 42px; height: 42px;" title="Remove from Favorites">
+                                    <i class="bi bi-heart-fill fs-5"></i>
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form asp-controller="Favorite" asp-action="Add" asp-route-productId="@Model.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-light text-muted shadow-sm rounded-circle d-flex align-items-center justify-content-center" style="width: 42px; height: 42px;" onmouseover="this.querySelector('i').className='bi bi-heart-fill text-danger fs-5'" onmouseout="this.querySelector('i').className='bi bi-heart fs-5'" title="Add to Favorites">
+                                    <i class="bi bi-heart fs-5"></i>
+                                </button>
+                            </form>
+                        }
+                    }
+                </div>
+
+                <h2 class="fw-bold text-dark mb-2">@Model.Name</h2>
+                <div class="fs-3 fw-bold text-secondary mb-4">@Model.Price.ToString("C")</div>
+
+                <p class="text-muted leading-relaxed mb-4">
+                    @(Model.Description ?? "No product description details available.")
+                </p>
+
+                <!-- Stock availability -->
+                <div class="mb-4">
+                    @if (Model.Stock > 10)
+                    {
+                        <span class="badge bg-success-subtle text-success px-3 py-2 rounded-pill"><i class="bi bi-check-circle-fill me-1"></i>In Stock (@Model.Stock available)</span>
+                    }
+                    else if (Model.Stock > 0)
+                    {
+                        <span class="badge bg-warning-subtle text-warning px-3 py-2 rounded-pill"><i class="bi bi-exclamation-triangle-fill me-1"></i>Low Stock (@Model.Stock left)</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger-subtle text-danger px-3 py-2 rounded-pill"><i class="bi bi-x-circle-fill me-1"></i>Out of Stock</span>
+                    }
+                </div>
+            </div>
+
+            <!-- Transaction actions -->
+            <div class="border-top pt-4 mt-4">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    @if (Model.Stock > 0)
+                    {
+                        <form asp-controller="Order" asp-action="Create" method="post">
+                            <input type="hidden" name="productId" value="@Model.Id" />
+                            
+                            <div class="d-flex align-items-center gap-3 mb-4">
+                                <div class="d-flex align-items-center border border-2 rounded-3" style="width: 130px; height: 48px;">
+                                    <button type="button" class="btn btn-link text-decoration-none text-dark fs-5 h-100 w-100 text-center border-0 p-0" onclick="var input = this.parentNode.querySelector('input[type=number]'); input.stepDown();">-</button>
+                                    <input type="number" name="quantity" value="1" min="1" max="@Model.Stock" class="form-control text-center border-0 fw-bold shadow-none p-0" style="background: transparent;" readonly />
+                                    <button type="button" class="btn btn-link text-decoration-none text-dark fs-5 h-100 w-100 text-center border-0 p-0" onclick="var input = this.parentNode.querySelector('input[type=number]'); input.stepUp();">+</button>
+                                </div>
+                                <span class="text-muted small">Select quantity</span>
+                            </div>
+
+                            <button type="submit" class="btn btn-premium w-100 py-3 rounded-3 fs-5 fw-bold d-flex align-items-center justify-content-center gap-2">
+                                <i class="bi bi-cart-fill"></i> Place Order Now
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <button class="btn btn-secondary w-100 py-3 rounded-3 fs-5 fw-bold" disabled>Sold Out</button>
+                    }
+                }
+                else
+                {
+                    <div class="bg-light rounded-3 p-3 border border-light text-center">
+                        <p class="text-muted small mb-3">Please sign in to purchase items or save them to your favorites list.</p>
+                        <div class="d-flex gap-2 justify-content-center">
+                            <a asp-area="" asp-controller="Account" asp-action="Login" asp-route-returnUrl="/User/Product/Details/@Model.Id" class="btn btn-sm btn-outline-primary px-4 rounded-3">Sign In</a>
+                            <a asp-area="" asp-controller="Account" asp-action="Register" class="btn btn-sm btn-primary px-4 rounded-3">Sign Up</a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

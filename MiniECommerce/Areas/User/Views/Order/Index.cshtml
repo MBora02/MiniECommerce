@@ -1,0 +1,83 @@
+@model IEnumerable<MiniECommerce.Models.Order>
+@{
+    ViewData["Title"] = "Order History";
+}
+
+<!-- Alert Messages -->
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm mb-4" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i> @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm mb-4" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i> @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="card border-0 shadow-sm rounded-4 p-4" style="background: #fff;">
+    <div class="mb-4">
+        <h4 class="fw-bold mb-1"><i class="bi bi-journal-text text-primary me-2"></i>My Order History</h4>
+        <p class="text-muted mb-0">Review the status and invoices of your past purchases.</p>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr class="text-muted small">
+                    <th style="width: 15%">Order ID</th>
+                    <th style="width: 40%">Product Details</th>
+                    <th style="width: 15%" class="text-center">Quantity</th>
+                    <th style="width: 15%">Subtotal Price</th>
+                    <th style="width: 15%">Purchase Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Any())
+                {
+                    @foreach (var order in Model)
+                    {
+                        var orderSubtotal = (order.Product?.Price ?? 0) * order.Quantity;
+                        <tr>
+                            <td class="fw-bold">#@order.Id</td>
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    <img src="@(string.IsNullOrEmpty(order.Product?.ImageUrl) ? "/images/default-product.png" : order.Product.ImageUrl)" 
+                                         alt="@order.Product?.Name" class="rounded-3 shadow-sm" style="width: 50px; height: 50px; object-fit: cover;" />
+                                    <div>
+                                        <span class="fw-bold text-dark">@order.Product?.Name</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-center">
+                                <span class="badge bg-light text-dark border px-2.5 py-1.5 rounded-pill">@order.Quantity</span>
+                            </td>
+                            <td class="fw-bold text-secondary">
+                                @orderSubtotal.ToString("C")
+                            </td>
+                            <td class="text-muted small">
+                                @order.OrderDate.ToString("yyyy-MM-dd HH:mm")
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" class="text-center py-5 text-muted small">
+                            <i class="bi bi-cart-x fs-1 text-muted d-block mb-3"></i>
+                            You haven't placed any orders yet. Visit our product catalog to shop!
+                            <div class="mt-3">
+                                <a asp-controller="Product" asp-action="Index" class="btn btn-primary rounded-3 btn-sm px-4">Browse Catalog</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,66 @@
+@model MiniECommerce.ViewModels.ProductCreateViewModel
+@{
+    ViewData["Title"] = "Create Product";
+}
+
+<div class="d-flex justify-content-center">
+    <div class="card border-0 shadow-sm rounded-4 p-4 w-100" style="max-width: 600px; background: #fff;">
+        <h5 class="fw-bold mb-4"><i class="bi bi-box-seam text-primary me-2"></i>Create New Product</h5>
+
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="All" class="validation-summary-errors"></div>
+
+            <div class="custom-form-group">
+                <label asp-for="Name" class="custom-form-label"></label>
+                <input asp-for="Name" class="custom-form-control" placeholder="Product Name" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="custom-form-group">
+                <label asp-for="CategoryId" class="custom-form-label"></label>
+                <select asp-for="CategoryId" class="custom-form-control" asp-items="ViewBag.CategoryList">
+                    <option value="">-- Select Category --</option>
+                </select>
+                <span asp-validation-for="CategoryId" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="custom-form-group">
+                        <label asp-for="Price" class="custom-form-label"></label>
+                        <input asp-for="Price" class="custom-form-control" placeholder="0.00" type="number" step="0.01" />
+                        <span asp-validation-for="Price" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="custom-form-group">
+                        <label asp-for="Stock" class="custom-form-label"></label>
+                        <input asp-for="Stock" class="custom-form-control" placeholder="0" type="number" />
+                        <span asp-validation-for="Stock" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="custom-form-group">
+                <label asp-for="Description" class="custom-form-label">Description (Optional)</label>
+                <textarea asp-for="Description" class="custom-form-control" rows="4" placeholder="Product specifications..."></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="custom-form-group">
+                <label asp-for="ImageFile" class="custom-form-label"></label>
+                <input asp-for="ImageFile" class="custom-form-control" type="file" accept="image/*" />
+                <span asp-validation-for="ImageFile" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex gap-2 justify-content-end mt-4">
+                <a asp-action="Index" class="btn btn-outline-secondary px-4 py-2 rounded-3 text-decoration-none">Cancel</a>
+                <button type="submit" class="btn btn-premium px-4 py-2 rounded-3">Save Product</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,83 @@
+@model MiniECommerce.ViewModels.UserHomeViewModel
+@{
+    ViewData["Title"] = "Premium Storefront";
+}
+
+<!-- Announcements Section -->
+@if (Model.Announcements.Any())
+{
+    <div class="mb-5">
+        <h5 class="fw-bold mb-3 text-secondary d-flex align-items-center gap-2">
+            <i class="bi bi-megaphone-fill text-primary"></i> Latest Shop Updates
+        </h5>
+        <div class="row g-3">
+            @foreach (var ann in Model.Announcements)
+            {
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 h-100" style="background: linear-gradient(135deg, #ffffff, #fdfbf7); border-left: 4px solid var(--primary) !important;">
+                        <span class="text-muted small">@ann.PublishDate.ToString("MMM dd, yyyy")</span>
+                        <h6 class="fw-bold text-dark mt-1 mb-2">@ann.Title</h6>
+                        <p class="text-muted small mb-0" style="font-size: 0.85rem;">@ann.Description</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+<!-- Hero Banner (Alternative styles) -->
+<div class="p-5 mb-5 rounded-4 shadow-sm text-white" style="background: linear-gradient(135deg, var(--primary), #a855f7); position: relative; overflow: hidden;">
+    <div style="position: absolute; right: -30px; bottom: -30px; font-size: 12rem; opacity: 0.15; pointer-events: none;">
+        <i class="bi bi-shop"></i>
+    </div>
+    <div class="py-3" style="position: relative; z-index: 1;">
+        <h2 class="display-5 fw-extrabold" style="font-weight: 800;">Modern Curated Catalog</h2>
+        <p class="fs-5 opacity-90 mb-4">Discover high-quality items, add to your favorites, and place sandbox orders in seconds.</p>
+        <a asp-controller="Product" asp-action="Index" class="btn btn-light px-4 py-2.5 fw-bold text-primary rounded-3">
+            <i class="bi bi-shop-window me-1"></i> Browse All Products
+        </a>
+    </div>
+</div>
+
+<!-- Featured Products Section -->
+<div>
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <h4 class="fw-bold m-0"><i class="bi bi-stars text-warning me-2"></i>Featured Arrivals</h4>
+        <a asp-controller="Product" asp-action="Index" class="text-decoration-none fw-semibold">View All Catalog <i class="bi bi-arrow-right"></i></a>
+    </div>
+
+    <div class="row g-4">
+        @if (Model.FeaturedProducts.Any())
+        {
+            @foreach (var prod in Model.FeaturedProducts)
+            {
+                <div class="col-md-4 col-sm-6">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100" style="transition: transform 0.2s; background: #fff;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <div style="position: relative;">
+                            <img src="@(string.IsNullOrEmpty(prod.ImageUrl) ? "/images/default-product.png" : prod.ImageUrl)" 
+                                 alt="@prod.Name" class="w-100" style="height: 220px; object-fit: cover;" />
+                            <span class="badge bg-light text-primary border border-primary-subtle px-2 py-1 small" style="position: absolute; top: 12px; left: 12px;">
+                                @prod.Category?.Name
+                            </span>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h6 class="fw-bold text-dark mb-1">@prod.Name</h6>
+                            <p class="text-muted small text-truncate mb-3" style="max-height: 40px;">@(prod.Description ?? "No description available.")</p>
+                            
+                            <div class="mt-auto d-flex align-items-center justify-content-between">
+                                <span class="fs-5 fw-bold text-secondary">@prod.Price.ToString("C")</span>
+                                <a asp-controller="Product" asp-action="Details" asp-route-id="@prod.Id" class="btn btn-sm btn-outline-primary px-3 rounded-3">
+                                    Details <i class="bi bi-chevron-right ms-0.5"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center py-5 text-muted small">No featured products available at the moment. Check back soon!</div>
+        }
+    </div>
+</div>

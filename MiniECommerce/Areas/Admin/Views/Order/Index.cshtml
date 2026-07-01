@@ -1,0 +1,59 @@
+@model IEnumerable<MiniECommerce.Models.Order>
+@{
+    ViewData["Title"] = "Customer Orders";
+}
+
+<div class="card border-0 shadow-sm rounded-4 p-4" style="background: #fff;">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <h5 class="fw-bold m-0"><i class="bi bi-cart-check text-primary me-2"></i>Customer Orders</h5>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr class="text-muted small">
+                    <th style="width: 10%">Order ID</th>
+                    <th style="width: 25%">Customer</th>
+                    <th style="width: 25%">Product Name</th>
+                    <th style="width: 10%">Quantity</th>
+                    <th style="width: 15%">Total Price</th>
+                    <th style="width: 15%" class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Any())
+                {
+                    @foreach (var order in Model)
+                    {
+                        var totalPrice = (order.Product?.Price ?? 0) * order.Quantity;
+                        <tr>
+                            <td class="fw-semibold">#@order.Id</td>
+                            <td>
+                                <div class="fw-bold text-dark">@order.Profile?.FullName</div>
+                                <div class="text-muted small">@order.OrderDate.ToString("yyyy-MM-dd HH:mm")</div>
+                            </td>
+                            <td class="text-muted small">@order.Product?.Name</td>
+                            <td>
+                                <span class="badge bg-secondary rounded-pill">@order.Quantity</span>
+                            </td>
+                            <td class="fw-bold text-secondary">
+                                @totalPrice.ToString("C")
+                            </td>
+                            <td class="text-end">
+                                <a asp-action="Details" asp-route-id="@order.Id" class="btn btn-sm btn-outline-primary px-3 rounded-3">
+                                    <i class="bi bi-eye"></i> Details
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted small">No orders recorded in the system yet.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
