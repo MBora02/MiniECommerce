@@ -5,7 +5,9 @@ using MiniECommerce.Data.Interfaces;
 using MiniECommerce.Data.Repositories;
 using MiniECommerce.Data.Seed;
 using MiniECommerce.Models;
+using QuestPDF.Infrastructure;
 
+QuestPDF.Settings.License = LicenseType.Community;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
