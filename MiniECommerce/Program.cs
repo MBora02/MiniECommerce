@@ -6,9 +6,31 @@ using MiniECommerce.Data.Repositories;
 using MiniECommerce.Data.Seed;
 using MiniECommerce.Models;
 using QuestPDF.Infrastructure;
+using Serilog;
+using System.Linq;
 
 QuestPDF.Settings.License = LicenseType.Community;
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Host.UseSerilog((context, configuration) => 
+    configuration
+        .ReadFrom.Configuration(context.Configuration)
+        .Enrich.FromLogContext()
+        .WriteTo.Console()
+        .WriteTo.Map(
+            "SourceContext",
+            "General",
+            (sourceContext, wt) =>
+            {
+                var logName = sourceContext.Split('.').Last();
+                wt.File(
+                    path: $"Logs/{logName}-log-.txt",
+                    rollingInterval: RollingInterval.Day,
+                    retainedFileCountLimit: 30,
+                    outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] {Message:lj}{NewLine}{Exception}"
+                );
+            })
+);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
