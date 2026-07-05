@@ -58,17 +58,49 @@ The project is built using modern technologies and libraries to achieve clean co
 
 ### 📸 Interface Previews
 
+#### Login & Register
+<img width="697" height="720" alt="image" src="https://github.com/user-attachments/assets/cbd23221-f5db-432f-bd07-702dcbf10a4e" />
+<img width="547" height="657" alt="image" src="https://github.com/user-attachments/assets/151efe6a-c9b9-47ee-b1bf-7274acc83b9a" />
+<img width="453" height="812" alt="image" src="https://github.com/user-attachments/assets/a1d2c19b-0ea9-412d-87f5-56d9c3069321" />
+
 #### 📊 Administrator Dashboard
-![Dashboard (Live)](https://github-production-user-asset-6210df.s3.amazonaws.com/placeholder-dashboard.png)
-*Instruction: Upload a screenshot of the main admin dashboard showing metrics here*
+<img width="1897" height="843" alt="image" src="https://github.com/user-attachments/assets/a31cde28-5399-4f55-975f-d98fa8fee828" />
 
-#### 📦 Product Catalog Management
-![Product List](https://github-production-user-asset-6210df.s3.amazonaws.com/placeholder-products.png)
-*Instruction: Upload a screenshot of the administrative product management interface here*
+#### 📊 Administrator Dashboard Category Page
+<img width="1906" height="832" alt="image" src="https://github.com/user-attachments/assets/ca048c4b-b6d5-4a44-b63b-d91abef730b6" />
 
-#### 🛒 Customer Storefront Portal
-![Storefront](https://github-production-user-asset-6210df.s3.amazonaws.com/placeholder-store.png)
-*Instruction: Upload a screenshot of the user storefront portal showing products here*
+#### 📊 Administrator Dashboard Product Page
+<img width="1893" height="838" alt="image" src="https://github.com/user-attachments/assets/7fa0d250-6d56-4836-9da0-dbefb9dfc23c" />
+
+#### 📊 Administrator Dashboard Announcement Page
+<img width="1892" height="687" alt="image" src="https://github.com/user-attachments/assets/1cc981da-ec06-4981-8421-230253d914ca" />
+
+#### 📊 Administrator Dashboard Order Page
+<img width="1890" height="643" alt="image" src="https://github.com/user-attachments/assets/436c76dc-b47c-489e-842e-04681cd11498" />
+
+#### 📊 Administrator Dashboard Favorite Page
+<img width="1887" height="638" alt="image" src="https://github.com/user-attachments/assets/e9d1d893-e6e3-424a-9c74-d32ddb65f0ae" />
+
+#### 📊 Administrator Dashboard Contact Page
+<img width="1865" height="661" alt="image" src="https://github.com/user-attachments/assets/16a1d172-8047-4c8c-9ee0-3e0c8143bd4d" />
+
+#### 📊 Administrator Dashboard Admin Profile Page
+<img width="1877" height="703" alt="image" src="https://github.com/user-attachments/assets/d2893c83-5887-44cb-86ba-1996cd3b5e99" />
+
+#### Main Page
+<img width="1315" height="848" alt="image" src="https://github.com/user-attachments/assets/c3b06af9-081d-44bd-80ff-1a69e6079703" />
+
+#### 📦 Product Catalog
+<img width="1495" height="662" alt="image" src="https://github.com/user-attachments/assets/26d98d9a-de68-45b4-a233-34be2425f79d" />
+
+#### Announcements
+<img width="1533" height="672" alt="image" src="https://github.com/user-attachments/assets/a5eb36a3-327b-4c0f-b6aa-881cca0bb622" />
+
+#### Order History
+<img width="1493" height="630" alt="image" src="https://github.com/user-attachments/assets/d9572f8d-99c6-4b73-a82b-a8acac4220ed" />
+
+#### Announcements
+<img width="1503" height="727" alt="image" src="https://github.com/user-attachments/assets/22bc65c2-f412-4ec8-9173-1cd61eb2708b" />
 
 ---
 
